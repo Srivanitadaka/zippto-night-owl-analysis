@@ -1,0 +1,7 @@
+step,issue,rows_affected,rows_before,rows_after,fix
+1,"UTC timestamps (legacy_pos, 'Z') mixed with IST (app)",102224,340249,340249,converted UTC rows to IST (+5:30)
+2,13 city spellings,102359,340249,340249,mapped to 4 canonical cities
+3,Duplicate rows (1133 exact copies + 2569 same order in both systems / different city spelling),3702,340249,336547,kept one row per order_id
+4,Test orders (is_test = True),900,336547,335647,dropped
+5,Cancelled orders (not delivered),8661,335647,326986,excluded
+6,Refunds stored as separate negative rows (order_id + '-R'),10005,326986,316981,split out and linked to the original order (0 unmatched)
