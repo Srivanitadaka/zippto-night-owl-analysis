@@ -42,7 +42,7 @@ st.sidebar.header("Filters")
 all_cities = sorted(orders["city"].cat.categories)
 cities = st.sidebar.multiselect("City", all_cities, default=all_cities)
 bands = st.sidebar.multiselect("Hour band", BANDS, default=BANDS)
-wmin, wmax = st.sidebar.slider("Week (night launched in week 9)", 1, 16, (1, 16))
+wmin, wmax = st.sidebar.slider("Week (night launched in week 9)", 1, 16, (9, 16))
 grp = st.sidebar.radio("Experiment group", ["All", "free_delivery", "control"])
 
 d = orders[orders["city"].isin(cities) & orders["hour_band"].isin(bands) & orders["week"].between(wmin, wmax)]
